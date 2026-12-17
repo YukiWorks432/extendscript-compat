@@ -84,12 +84,14 @@ Trusted Publisher requires npm CLI 11.5.1 or later and Node.js 22.14.0 or later.
 
 ### Each publication
 
+Keep the current version if dependency updates have no user-facing effect, such as development-only or lockfile changes. If a compatibility fix needs to be distributed, merge a patch release preparation PR. For an authorized automated publication, Codex must dispatch `Publish to npm` on `main` with both `version` and `expected_sha`, using the full SHA of the verified merge commit. After publication, verify the npm package, tag, and GitHub Release against that commit.
+
 1. Review and merge a PR updating `package.json` to the appropriate version. Published versions cannot be overwritten.
-2. In GitHub Actions, open `Publish to npm` and select `Run workflow`. Select `main` and enter the intended `version`. For example, `0.3.2` requires main's `package.json` to also contain `0.3.2`.
+2. In GitHub Actions, open `Publish to npm` and select `Run workflow`. Select `main` and enter the intended `version`. For example, `0.3.2` requires main's `package.json` to also contain `0.3.2`. For manual runs, `expected_sha` can be left blank.
 3. Check the commit SHA captured when the run starts. Validation, packaging, and publication use that SHA even if main advances during the run.
 4. After success, check the version, commit SHA, and SHA-512 integrity in the run summary, and inspect the provenance on npm.
 
-Preflight requires the input to match the package version, the version to be unpublished, and a stable version newer than the current `latest`. The workflow then reuses CI on Ubuntu and Windows with Node.js 22 and 24. Each of the four environments audits dependencies, runs `pnpm check`, packs the package, and installs it into an empty consumer. Consumer checks cover all five public entries, normal and minified Rollup output and source maps, types, documentation, and licenses.
+The first preflight step stops the run before checkout if a supplied `expected_sha` differs from the workflow's source SHA. Preflight also requires the version input to match the package version and identify an unpublished stable version newer than the current `latest`. The workflow then reuses CI on Ubuntu and Windows with Node.js 22 and 24. Each of the four environments audits dependencies, runs `pnpm check`, packs the package, and installs it into an empty consumer. Consumer checks cover all five public entries, normal and minified Rollup output and source maps, types, documentation, and licenses.
 
 After all environments pass, the publication job packs the same SHA and checks its tarball in an empty consumer, then passes that exact `.tgz` to `npm publish`. It rechecks registry state before publication and compares npm's `latest`, `dist.integrity`, and the downloaded tarball's SHA-512 afterward. Concurrent runs are serialized without cancelling an active publication.
 
