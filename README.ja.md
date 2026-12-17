@@ -32,7 +32,7 @@ var enabled = isAdmin || (isOwner && isReady);
 
 </details>
 
-[1.2.0の変更点](docs/releases/1.2.0.ja.md)、[1.1.0の変更点](docs/releases/1.1.0.ja.md)、[1.0.0の移行・検証結果](docs/release-1.0.0.ja.md)を確認できます。
+[1.2.1の変更点](docs/releases/1.2.1.ja.md)、[1.2.0の変更点](docs/releases/1.2.0.ja.md)、[1.1.0の変更点](docs/releases/1.1.0.ja.md)、[1.0.0の移行・検証結果](docs/release-1.0.0.ja.md)を確認できます。
 
 ## インストール
 
