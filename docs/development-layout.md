@@ -32,7 +32,11 @@ Regenerate with node scripts/build-runtime.mjs, then run pnpm check for generate
 
 ## Dependency updates and security audits
 
-Dependabot opens npm and GitHub Actions update PRs every Monday at 10:20 JST. npm updates wait seven days after publication. Minor and patch updates are grouped separately for production and development dependencies; major updates remain separate PRs.
+Dependabot's routine version update PRs for npm and GitHub Actions are disabled. Dependabot alerts and the repository's security update setting are managed separately. The previous Dependabot schedules, cooldown, and grouping remain in the configuration for rollback.
+
+Codex checks for vulnerabilities daily at 10:20 JST and reviews routine updates on the first day of each month. Routine updates are limited to patch versions published at least seven days earlier. Security fixes can be applied without the waiting period.
+
+Keep the current package version for development dependency or lockfile changes that have no effect on users. Compatibility fixes that need to be distributed follow the [npm publication procedure](npm-publication.md).
 
 CI runs `pnpm audit --audit-level=high` before installing dependencies. It audits the entire lockfile, including development dependencies. High or critical findings and registry connection failures fail the check. The workflow does not automatically fix or suppress findings.
 
