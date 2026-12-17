@@ -32,7 +32,7 @@ var enabled = isAdmin || (isOwner && isReady);
 
 </details>
 
-See [1.2.0 changes](docs/releases/1.2.0.md), [1.1.0 changes](docs/releases/1.1.0.md), and [1.0.0 migration and validation](docs/release-1.0.0.md).
+See [1.2.1 changes](docs/releases/1.2.1.md), [1.2.0 changes](docs/releases/1.2.0.md), [1.1.0 changes](docs/releases/1.1.0.md), and [1.0.0 migration and validation](docs/release-1.0.0.md).
 
 ## Installation
 
