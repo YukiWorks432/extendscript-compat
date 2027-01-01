@@ -70,11 +70,11 @@
     "fmt:check": "oxfmt --check ."
   },
   "dependencies": {
-    "@babel/core": "^7.29.7",
+    "@babel/core": "^7.29.21",
     "@eslint-community/regexpp": "4.12.4",
     "@jridgewell/gen-mapping": "^0.3.13",
     "@jridgewell/trace-mapping": "^0.3.31",
-    "acorn": "^8.19.0",
+    "acorn": "^8.19.2",
     "magic-string": "1.4.5"
   },
   "devDependencies": {
@@ -83,7 +83,7 @@
     "@types/node": "^24.19.2",
     "oxfmt": "^0.75.0",
     "oxlint": "^1.90.0",
-    "rollup": "^4.67.4",
+    "rollup": "^4.67.5",
     "terser": "^5.51.2",
     "typescript": "^5.9.3",
     "vitest": "5.0.5"
